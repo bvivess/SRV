@@ -28,14 +28,14 @@ return Application::configure(basePath: dirname(__DIR__))
         // Aplicar middleware específic per a API: "app/Providers/RouteServiceProvider.php"
         //$middleware->api("throttle:api");  // aplica "rate limiting"
     })
-    ->withExceptions(function (Exceptions $exceptions) {
-        // Manejar excepcions per a rutes API
-        $exceptions->render(function (NotFoundHttpException $e, Request $request) {
+    ->withExceptions(function (Exceptions $exceptions) {  // Tracta les excepcions dels sistema de manera general
+        $exceptions->render(function (Throwable $e, Request $request) {
             if ($request->is('api/*')) {
                 return response()->json([
-                    'message' => 'No hem trobat elements.'
-                ], 404);
+                    'message' => 'S\'ha produït un error: ' . $e->getMessage(),
+                ], 500);
             }
         });
     })
     ->create();
+
