@@ -2,6 +2,25 @@
 
 All notable changes of the PHPUnit 12.5 release series are documented in this file using the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## [12.5.45] - 2026-11-19
+
+### Fixed
+
+* The baseline generated using `--generate-baseline` contains an issue once for each time it was triggered, for instance once for each data set of a test that uses a data provider, instead of once
+* A baseline is not applied to the issues that are triggered in a file that is not located in the directory of the baseline, or in a directory below it, for instance when the baseline is located in `build/baseline.xml` and the file in `src`
+* When `--log-junit php://stdout` is used, or `php://stdout` is configured for the JUnit XML logfile in the XML configuration file, and the test runner prints its regular output, the test runner ends with `An error occurred inside PHPUnit` after the JUnit XML was printed: the test results are not printed, code coverage reports and the baseline are not written, and the shell exit code is `255`
+* When `--log-junit php://stdout` is used together with `--stderr`, the JUnit XML is printed to the standard error stream
+
+## [12.5.44] - 2026-11-13
+
+### Fixed
+
+* When an order is configured on the command line, for instance using `--order-by random`, `defects` configured using the `executionOrder` attribute in the XML configuration file is still applied, and vice versa
+* `--fail-on-skipped` does not make the test runner exit with a shell exit code that indicates failure when a test class is skipped, for instance because its before-first-test method calls `markTestSkipped()`, although its tests are counted as skipped
+* `--stop-on-skipped` does not stop the test run when a test class is skipped, for instance because its before-first-test method calls `markTestSkipped()`
+* When PHPUnit is installed using Composer, code units in the `PHPUnit\` or `SebastianBergmann\` namespace that do not belong to PHPUnit or one of its dependencies are preloaded on startup, which leads to a fatal error when such a code unit depends on code that is not available
+* Code from `nikic/php-parser` and parts of the code from `phar-io/manifest` are not treated like code from PHPUnit's other dependencies, for instance stack frames from it are not filtered from stack traces
+
 ## [12.5.43] - 2026-11-02
 
 ### Changed
@@ -398,6 +417,8 @@ All notable changes of the PHPUnit 12.5 release series are documented in this fi
 * [#6380](https://github.com/sebastianbergmann/phpunit/pull/6380): Allow `Throwable` in `expectExceptionObject()`
 * A PHPUnit notice is now emitted for test methods that create a mock object but do not configure an expectation for it
 
+[12.5.45]: https://github.com/sebastianbergmann/phpunit/compare/12.5.44...12.5.45
+[12.5.44]: https://github.com/sebastianbergmann/phpunit/compare/12.5.43...12.5.44
 [12.5.43]: https://github.com/sebastianbergmann/phpunit/compare/12.5.42...12.5.43
 [12.5.42]: https://github.com/sebastianbergmann/phpunit/compare/12.5.41...12.5.42
 [12.5.41]: https://github.com/sebastianbergmann/phpunit/compare/12.5.40...12.5.41

@@ -22,6 +22,8 @@ class RegisteredUserController extends Controller
                     'lastname'  => 'required|string|max:255',
                     'email'     => 'required|string|email|max:255|unique:users',
                     'password'  => 'required|string|min:8',
+                    'dni'       => 'required|string|max:20',
+                    'phone'     => 'required|string|max:20',
                 ], [
                     'name.required'      => 'El nom és obligatori.',
                     'lastname.required'  => 'El cognom és obligatori.',
@@ -38,6 +40,8 @@ class RegisteredUserController extends Controller
                 'name'               => $validated['name'],
                 'lastname'           => $validated['lastname'],
                 'email'              => $validated['email'],
+                'dni'                => $validated['dni'],
+                'phone'              => $validated['phone'],
                 'email_verified_at'  => now(),
                 'password'           => Hash::make($validated['password']),
                 'role_id'            => Role::where('name', 'visitant')->value('id'),

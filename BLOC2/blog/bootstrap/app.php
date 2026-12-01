@@ -5,6 +5,7 @@ use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Illuminate\Support\Facades\Route;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(   // Rutes presents a 'web.php' i 'api.php'
@@ -25,7 +26,7 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
 
         // Aplicar middleware específic per a API: "app/Providers/RouteServiceProvider.php"
-        $middleware->api("throttle:api");  // aplica "rate limiting"
+        //$middleware->api("throttle:api");  // aplica "rate limiting"
     })
     ->withExceptions(function (Exceptions $exceptions) {
         // Manejar excepcions per a rutes API
