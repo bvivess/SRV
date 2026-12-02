@@ -92,7 +92,7 @@ class User extends Authenticatable
     // Mètodes per comprovar rols
     public function isAdmin(): bool
     {
-        return $this->role_id == Role::where('name', 'admin')->first()->id;
+        return $this->role_id == Role::where('name', 'admin')->value('id');
     }
 
 }

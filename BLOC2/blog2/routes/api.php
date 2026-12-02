@@ -15,8 +15,8 @@ Route::post('/login', [AuthenticatedSessionController::class, 'store']);
 
 
 // RUTES PROTEGIDES PER MÚLTIPLES MÈTODES D'AUTENTICACIÓ
-//Route::middleware('MULTI-AUTH')->group(function () {  // Protegit per 'auth:sanctum' i per 'api-key'
-Route::middleware('auth:sanctum')->group(function () {  // Protegit per 'auth:sanctum'
+Route::middleware('MULTI-AUTH')->group(function () {  // Protegit per 'auth:sanctum' i per 'api-key'
+//Route::middleware('auth:sanctum')->group(function () {  // Protegit per 'auth:sanctum'
 //Route::middleware('API-KEY')->group(function () {  // Protegit per 'api-key'
     Route::post('/logout', [AuthenticatedSessionController::class, 'destroy']);
 
