@@ -16,9 +16,10 @@ class AuthenticatedSessionController extends Controller
             $validated = $request->validate([
                    'email'     => 'required|string|email',
                     'password' => 'required|string',
-                ], [ 'email.required' => 'El correu és obligatori',
-                    'email.email'    => 'El correu no té un format vàlid',
-                    'password.required' => 'La contrasenyaa és obligatòria',
+                ], 
+                [ 'email.required' => 'El correu és obligatori',
+                   'email.email'    => 'El correu no té un format vàlid',
+                   'password.required' => 'La contrasenyaa és obligatòria',
                 ]
             );
 
