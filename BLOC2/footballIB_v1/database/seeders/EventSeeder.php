@@ -19,14 +19,16 @@ class EventSeeder extends Seeder
         // Des d'un arxiu JSON
         $jsonData = file_get_contents(env('APP_TEMP') . "events.json");
         $events = json_decode($jsonData, true);
+        $teams = Team::all()->keyBy('name')->toArray(); // Crea un array associatiu [ 'name' => Team ]
+
         try {
             foreach ($events as $event) {
                 $newMatchday = Matchday::firstOrCreate([
                                     'day_of_reference' => $event['day_of_reference'],
                                 ]);
-                $teamIdHome = Team::where('name', $event['team_name_home'])->value('id');
-                $teamIdAway = Team::where('name', $event['team_name_away'])->value('id');
-                $event = Event::create([
+                $teamIdHome = $teams[$event['team_name_home']]->id;
+                $teamIdAway = $teams[$event['team_name_away']]->id;
+                $newEvent = Event::create([
                             'matchday_id' => $newMatchday->id,
                             'team_id_home' => $teamIdHome,
                             'team_id_away' => $teamIdAway,
@@ -35,15 +37,15 @@ class EventSeeder extends Seeder
                             'day' => $event['day'],
                             'hour' => $event['hour'],
                         ]);
-
+                
                 // Assignar un àrbitre aleatori a l'esdeveniment
-                $event->referees()->attach(Referee::inRandomOrder()->first()->id);  // Inserta a la taula pivot
+                $newEvent->referees()->attach(Referee::inRandomOrder()->first()->id);  // Inserta a la taula pivot
 
                 // Assignar jugadors a l'esdeveniment
                 $playersHomeIds = Player::where('team_id', $teamIdHome)->pluck('id'); 
                 $playersAwayIds = Player::where('team_id', $teamIdAway)->pluck('id');
-                $event->players()->attach($playersHomeIds);  // Inserta a la taula pivot
-                $event->players()->attach($playersAwayIds);  // Inserta a la taula pivot
+                $newEvent->players()->attach($playersHomeIds);  // Inserta a la taula pivot
+                $newEvent->players()->attach($playersAwayIds);  // Inserta a la taula pivot
 
             }
         } catch (\Exception $e) {

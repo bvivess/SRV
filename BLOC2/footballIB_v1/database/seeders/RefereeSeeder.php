@@ -17,12 +17,14 @@ class RefereeSeeder extends Seeder
         // Des d'un arxiu JSON
         $jsonData = file_get_contents(env('APP_TEMP') . "referees.json");
         $referees = json_decode($jsonData, true);
+        $countries = Country::all()->keyBy('name')->toArray(); // Crea un array associatiu [ 'name' => Country ]
+
         try {
             foreach ($referees as $referee) {
                 $newPerson = Person::create([
                                         'first_name' => $referee['first_name'],
                                         'last_name' => $referee['last_name'],
-                                        'country_id' => Country::where('name',$referee['country'])->value('id'),
+                                        'country_id' => $countries[$referee['country']]->id,
                                     ]);
                 Referee::create([
                             'person_id' => $newPerson->id,

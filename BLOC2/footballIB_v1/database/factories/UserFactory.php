@@ -19,13 +19,18 @@ class UserFactory extends Factory
      */
     public function definition(): array
     {
+        $firstName = fake()->firstname();
+        $surname1 = fake()->lastName();
+        $surname2 = fake()->lastName();
+        $email = strtolower( Str::slug(mb_substr($firstName, 0, 1) . $surname1 . mb_substr($surname2, 0, 1)) .
+                             '@footballib.com' );
         $password = Hash::make('12345678');
         $role_id = Role::where('name', 'visitant')->value('id');
         return [
-            'first_name' => fake()->name(),
-            'last_name' => fake()->lastName(),
+            'first_name' => $firstName,
+            'last_name' => $surname1 . ' ' . $surname2,
             'dni' => fake()->unique()->regexify('[0-9]{8}[A-Z]'),
-            'email' => fake()->unique()->safeEmail(),
+            'email' => $email,
             'phone' => fake()->phoneNumber(),
             'email_verified_at' => now(),
             'password' => $password,

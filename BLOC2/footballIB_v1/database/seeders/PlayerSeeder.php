@@ -20,6 +20,9 @@ class PlayerSeeder extends Seeder
         // Des d'un arxiu JSON
         $jsonData = file_get_contents(env('APP_TEMP') . "players.json");
         $stadiums = json_decode($jsonData, true);
+        $countries = Country::all()->keyBy('name')->toArray(); // Crea un array associatiu [ 'name' => Country ]
+        $locations = Location::all()->keyBy('name')->toArray(); // Crea un array associatiu [ 'name' => Location ]
+        
         try {
             foreach ($stadiums['stadiums'] as $stadium) {
                 // 'Stadiums'

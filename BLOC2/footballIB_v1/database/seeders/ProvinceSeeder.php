@@ -21,11 +21,12 @@ class ProvinceSeeder extends Seeder
             foreach ($files as $file) {
                 $jsonData = file_get_contents(env('APP_TEMP') . $file);
                 $provinces = json_decode($jsonData, true);
+                $countries = Country::all()->keyBy('name')->toArray(); // Crea un array asociatiu [ 'name' => Country ]
 
                 foreach ($provinces as $province) {
                     Province::create([
                         'name' => $province['DESCRIPCION'],
-                        'country_id' => Country::where('name', $province['PAIS_ID'])->value('id'),
+                        'country_id' => $countries[$province['PAIS_ID']]->id,
                     ]);
                 }
             }
