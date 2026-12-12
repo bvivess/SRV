@@ -20,9 +20,11 @@ class CommentFactory extends Factory
     {
         $eventId = Event::inRandomOrder()->value('id');
         $eventDate = Event::where('id', $eventId)->value('day');
+        $roleVisitorId = Role::where('name', 'visitor')->value('id');
+        
         return [
             'comment' => $this->faker->sentence(),
-            'user_id' => User::inRandomOrder()->value('id'),
+            'user_id' => User::where('role_id', $roleVisitorId)->inRandomOrder()->value('id'),
             'event_id' => $eventId,
             'score' => $this->faker->numberBetween(1, 5),
             'status' => $this->faker->randomElement(['y', 'n']),

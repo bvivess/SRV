@@ -19,8 +19,8 @@ return new class extends Migration
             $table->foreignId('matchday_id')->constrained()->onUpdate('restrict')->onDelete('restrict');
             $table->foreignId('team_id_home')->constrained('teams','id')->onUpdate('restrict')->onDelete('restrict');
             $table->foreignId('team_id_away')->constrained('teams','id')->onUpdate('restrict')->onDelete('restrict');    
-            $table->integer('goals_home');
-            $table->integer('goals_away');
+            $table->integer('goals_home')->default(0);
+            $table->integer('goals_away')->default(0);
             $table->integer('totalScore')->default(0);
             $table->integer('countScore')->default(0);
 

@@ -22,8 +22,10 @@ class UserFactory extends Factory
         $firstName = fake()->firstname();
         $surname1 = fake()->lastName();
         $surname2 = fake()->lastName();
-        $email = strtolower( Str::slug(mb_substr($firstName, 0, 1) . $surname1 . mb_substr($surname2, 0, 1)) .
-                             '@footballib.com' );
+        $email = strtolower( Str::slug(mb_substr($firstName, 0, 1) . 
+                                       $surname1 . 
+                                       mb_substr($surname2, 0, 1)) . 
+                                       '@footballib.com' );
         $password = Hash::make('12345678');
         $role_id = Role::where('name', 'visitant')->value('id');
         return [
