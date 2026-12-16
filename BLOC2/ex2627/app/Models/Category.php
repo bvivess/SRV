@@ -22,6 +22,7 @@ class Category extends Model
     // Relacions entre taules:
     public function users()
     {
-        return $this->belongsToMany(User::class)->withPivot('description', 'status', 'priority')->withTimestamps();  // N:M
+        return $this->belongsToMany(User::class)->withPivot('description', 'status', 'priority')
+                                                ->withTimestamps();  // N:M
     }
 }

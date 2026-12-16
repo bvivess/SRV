@@ -17,7 +17,7 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         // Obtenir l'ID del rol de visitant
-        $visitantRole = Role::where('name', 'visitant')->value('id');
+        $visitantRoleId = Role::where('name', 'visitant')->value('id');
 
         // Usuari d'inici
         $user = User::create([
@@ -45,19 +45,17 @@ class UserSeeder extends Seeder
                                 'email_verified_at' => now(),
                                 'phone'      => $usuari['phone'],
                                 'password'   => Hash::make($usuari['password']),
-                                'role_id'    => $visitantRole,
+                                'role_id'    => $visitantRoleId,
                             ]);
                 
                 // 'Incidents'
                 foreach ($usuari['incidents'] as $incident) {
                     $newCategory = Category::firstOrCreate(['name' => $incident['category']]);
 
-                    $newUser->categories()->attach($newCategory->id, [
-                                                'description' => $incident['description'],
-                                                'priority' => $incident['priority'],
-                                            ]);
+                    $newUser->categories()->attach($newCategory->id, ['description' => $incident['description'],
+                                                                      'priority' => $incident['priority'],
+                                                                     ]);
                 }
-
             }
         } catch (\Exception $e) {
             echo "Error al crear usuaris: " . $e->getMessage();

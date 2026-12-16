@@ -80,7 +80,8 @@ class User extends Authenticatable
 
     public function categories()
     {
-        return $this->belongsToMany(Category::class)->withPivot('description', 'status', 'priority')->withTimestamps();  // N:M
+        return $this->belongsToMany(Category::class)->withPivot('description', 'status', 'priority')
+                                                    ->withTimestamps();  // N:M
     }
 
     // Mètodes per comprovar rols
