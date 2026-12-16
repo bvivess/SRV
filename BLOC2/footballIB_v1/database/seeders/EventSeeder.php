@@ -39,7 +39,7 @@ class EventSeeder extends Seeder
                         ]);
                 
                 // Assignar un àrbitre aleatori a l'esdeveniment
-                $newEvent->referees()->attach(Referee::inRandomOrder()->first()->id);  // Inserta a la taula pivot
+                $newEvent->referees()->attach(Referee::inRandomOrder()->firstOrFail()->id);  // Inserta a la taula pivot
 
                 // Assignar jugadors a l'esdeveniment
                 $playersHomeIds = Player::where('team_id', $teamIdHome)->pluck('id'); 

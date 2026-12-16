@@ -1,0 +1,124 @@
+{
+    "usuaris": {
+        "usuari": [
+            {
+                "first_name": "Juan",
+                "last_name": "Garcia",
+                "dni": "11111111A",
+                "email": "juan.garcia@gmail.com",
+                "phone": "600111111",
+                "password": "password",
+                "incidents": [
+                    {
+                        "title": "El ordenador no arranca",
+                        "description": "Al pulsar el boton de encendido, el ordenador no inicia el sistema operativo.",
+                        "priority": "high",
+                        "category": "Hardware"
+                    },
+                    {
+                        "title": "Problemas con Microsoft Word",
+                        "description": "La aplicacion se cierra inesperadamente al abrir documentos.",
+                        "priority": "medium",
+                        "category": "Software"
+                    },
+                    {
+                        "title": "No tengo conexion a Internet",
+                        "description": "El ordenador no consigue conectarse a la red del centro.",
+                        "priority": "high",
+                        "category": "Network"
+                    },
+                    {
+                        "title": "El raton no responde",
+                        "description": "El raton deja de funcionar despues de unos minutos de uso.",
+                        "priority": "low",
+                        "category": "Hardware"
+                    }
+                ]
+            },
+            {
+                "first_name": "Maria",
+                "last_name": "Lopez",
+                "dni": "22222222B",
+                "email": "maria.lopez@gmail.com",
+                "phone": "600222222",
+                "password": "password",
+                "incidents": [
+                    {
+                        "title": "La impresora no imprime",
+                        "description": "Los documentos enviados a imprimir quedan en la cola de impresion.",
+                        "priority": "medium",
+                        "category": "Printers"
+                    },
+                    {
+                        "title": "Pantalla parpadea",
+                        "description": "El monitor parpadea continuamente cuando esta encendido.",
+                        "priority": "high",
+                        "category": "Hardware"
+                    },
+                    {
+                        "title": "Error al abrir el navegador",
+                        "description": "El navegador muestra un mensaje de error al intentar abrir algunas paginas.",
+                        "priority": "low",
+                        "category": "Software"
+                    }
+                ]
+            },
+            {
+                "first_name": "Pedro",
+                "last_name": "Martinez",
+                "dni": "33333333C",
+                "email": "pedro.martinez@gmail.com",
+                "phone": "600333333",
+                "password": "password",
+                "incidents": [
+                    {
+                        "title": "Error al iniciar sesion",
+                        "description": "El sistema muestra un error al introducir las credenciales.",
+                        "priority": "low",
+                        "category": "Software"
+                    },
+                    {
+                        "title": "Cable de red defectuoso",
+                        "description": "La conexion de red se interrumpe constantemente.",
+                        "priority": "medium",
+                        "category": "Network"
+                    },
+                    {
+                        "title": "Teclado no funciona",
+                        "description": "Algunas teclas del teclado no responden.",
+                        "priority": "low",
+                        "category": "Hardware"
+                    },
+                    {
+                        "title": "La impresora muestra un error",
+                        "description": "La impresora indica que no tiene papel aunque la bandeja esta llena.",
+                        "priority": "high",
+                        "category": "Printers"
+                    }
+                ]
+            },
+            {
+                "first_name": "Laura",
+                "last_name": "Sanchez",
+                "dni": "44444444D",
+                "email": "laura.sanchez@gmail.com",
+                "phone": "600444444",
+                "password": "password",
+                "incidents": [
+                    {
+                        "title": "No puedo acceder al correo",
+                        "description": "El servicio de correo electronico no permite iniciar sesion.",
+                        "priority": "high",
+                        "category": "Software"
+                    },
+                    {
+                        "title": "Raton defectuoso",
+                        "description": "El raton pierde la conexion y deja de responder.",
+                        "priority": "low",
+                        "category": "Hardware"
+                    }
+                ]
+            }
+        ]
+    }
+}
