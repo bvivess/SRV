@@ -42,7 +42,7 @@ class User extends Authenticatable
         'remember_token',
     ];
 
-    public function name(): Attribute
+    public function firstName(): Attribute
     {
         return Attribute::make(
             get: function ($value) { return ucfirst($value); }, // Torna el títol amb la primera en maiúscules
@@ -50,7 +50,7 @@ class User extends Authenticatable
         );
     }
 
-    public function lastname(): Attribute
+    public function lastName(): Attribute
     {
         return Attribute::make(
             get: function ($value) { return ucfirst($value); }, // Torna el títol amb la primera en maiúscules
