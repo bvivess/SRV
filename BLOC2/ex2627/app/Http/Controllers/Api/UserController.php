@@ -33,7 +33,7 @@ class UserController extends Controller
      */
     public function store(UserRequest $request)
     {
-        //
+        // SENSE FUNCIONALITAT, ja que la creació d'usuaris es fa amb el registre
     }
 
 

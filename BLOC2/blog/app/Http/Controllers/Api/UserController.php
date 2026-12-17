@@ -34,8 +34,7 @@ class UserController extends Controller
      */
     public function store(Request $request)
     {
-        $text = 'Usuari insertat correctament';
-        return response()->json($text);
+        // SENSE FUNCIONALITAT, ja que la creació d'usuaris es fa amb el registre
     }
 
     /**
