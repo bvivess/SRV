@@ -19,6 +19,8 @@ return new class extends Migration
             $table->foreignId('category_id')->constrained()->onUpdate('restrict')->onDelete('restrict');
             $table->foreignId('user_id')->constrained()->onUpdate('restrict')->onDelete('restrict');
             $table->timestamps();
+
+            // $table->unique(['category_id', 'user_id']);
         });
     }
 

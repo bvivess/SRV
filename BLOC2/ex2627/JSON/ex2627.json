@@ -31,7 +31,7 @@
                         "title": "El raton no responde",
                         "description": "El raton deja de funcionar despues de unos minutos de uso.",
                         "priority": "low",
-                        "category": "Hardware"
+                        "category": "Device"
                     }
                 ]
             },
