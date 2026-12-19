@@ -51,6 +51,7 @@ class UserSeeder extends Seeder
                 foreach ($usuari['incidents'] as $incident) {
                     $newCategory = Category::firstOrCreate(['name' => $incident['category']]);
 
+                    // M:N --> taula pivot
                     $newUser->categories()->attach($newCategory->id, ['description' => $incident['description'],
                                                                       'priority' => $incident['priority'],
                                                                      ]);

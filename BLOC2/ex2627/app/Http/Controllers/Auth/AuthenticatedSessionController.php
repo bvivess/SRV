@@ -13,9 +13,6 @@ class AuthenticatedSessionController extends Controller
     public function store(LoginRequest $request)
     {
         try {
-            // Validació amb missatges personalitzats
-
-
             // Intent d'inici de sessió
             if (!Auth::attempt($request->only('email', 'password'))) {
                 return response()->json([
