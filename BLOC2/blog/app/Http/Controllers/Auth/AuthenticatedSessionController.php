@@ -5,26 +5,16 @@ namespace App\Http\Controllers\Auth;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Auth\LoginRequest;
 use Exception;
 
 class AuthenticatedSessionController extends Controller
 {
-    public function store(Request $request)
+    public function store(LoginRequest $request)
     {
         try {
-            // Validació amb missatges personalitzats
-            $validated = $request->validate([
-                   'email'     => 'required|string|email',
-                    'password' => 'required|string',
-                ], 
-                [ 'email.required' => 'El correu és obligatori',
-                   'email.email'    => 'El correu no té un format vàlid',
-                   'password.required' => 'La contrasenyaa és obligatòria',
-                ]
-            );
-
             // Intent d'inici de sessió
-            if (!Auth::attempt($validated)) {
+            if (!Auth::attempt($request->only('email', 'password'))) {
                 return response()->json([
                     'message' => 'Credencials d\'accés invàlides'
                 ], 401);

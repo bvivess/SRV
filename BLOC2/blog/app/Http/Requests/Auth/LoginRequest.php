@@ -31,6 +31,14 @@ class LoginRequest extends FormRequest
             'password' => ['required', 'string'],
         ];
     }
+    public function messages()
+    {
+        return [ 'email.required' => 'El correu és obligatori',
+                 'email.email'    => 'El correu no té un format vàlid',
+                 'password.required' => 'La contrasenyaa és obligatòria',
+        ];
+
+    }
 
     /**
      * Attempt to authenticate the request's credentials.
