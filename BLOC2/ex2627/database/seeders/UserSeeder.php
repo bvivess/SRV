@@ -15,10 +15,7 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
-        // Obtenir l'ID del rol de visitant
-        $visitantRoleId = Role::where('name', 'visitant')->value('id');
-
-        // Usuari d'inici
+        // Usuari 'admin'
         $user = User::create([
             'first_name'      => 'admin',
             'last_name'  => 'admin',
@@ -29,6 +26,9 @@ class UserSeeder extends Seeder
             'password'  => Hash::make('12345678'),
             'role_id'   => Role::where('name', 'admin')->value('id'),
         ]);
+
+        // Obtenir l'ID del rol de visitant
+        $visitantRoleId = Role::where('name', 'visitant')->value('id');        
 
         // Des d'un arxiu JSON
         $jsonData = file_get_contents(env('APP_TEMP') . "ex2627.json");
