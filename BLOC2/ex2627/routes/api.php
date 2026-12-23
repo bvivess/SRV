@@ -37,7 +37,7 @@ Route::middleware('auth:sanctum')->group(function () {  // Protegit per 'auth:sa
     // - ruta 'user.show'
     Route::apiResource('user', UserController::class)->only('show');
     
-    // RUTES PROTEGIDES NOMÉS PER 'ADMIN'
+    // RUTES PROTEGIDES PER 'ADMIN'
     Route::middleware('CHECK-ROLEADMIN')->group(function () {
         // - ruta genèrica 'user' (excepte 'show')
         Route::apiResource('user', UserController::class)->except('show');
