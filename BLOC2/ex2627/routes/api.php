@@ -17,24 +17,29 @@ Route::post('/login', [AuthenticatedSessionController::class, 'store']);
 Route::middleware('auth:sanctum')->group(function () {  // Protegit per 'auth:sanctum'
     Route::post('/logout', [AuthenticatedSessionController::class, 'destroy']);
 
-    // Rutes 'category'
+    // RUTES 'category'
+    // - filtrat per 'id' o 'nom'
     Route::bind('category', function ($value) {
         return is_numeric($value)
         ? Category::findOrFail($value) // Cerca per 'id'
         : Category::where('name', 'like', '%'.$value.'%')->firstOrFail(); // Cerca per 'nom'
     });
+    // - ruta genèrica 'category'
     Route::apiResource('category', CategoryController::class);
 
-    // Rutes 'user'
+    // RUTES 'user'
+    // - filtrat per 'id' o 'email'
     Route::bind('user', function ($value) {
         return is_numeric($value)
         ? User::findOrFail($value) // Cerca per 'id'
         : User::where('email', $value)->firstOrFail(); // Cerca per 'email'
     });
+    // - ruta 'user.show'
     Route::apiResource('user', UserController::class)->only('show');
     
     // RUTES PROTEGIDES NOMÉS PER 'ADMIN'
     Route::middleware('CHECK-ROLEADMIN')->group(function () {
+        // - ruta genèrica 'user' (excepte 'show')
         Route::apiResource('user', UserController::class)->except('show');
     });
 
