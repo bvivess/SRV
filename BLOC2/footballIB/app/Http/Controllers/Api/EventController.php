@@ -59,7 +59,6 @@ class EventController extends Controller
                 // Obtenim els identificadors dels equips
                 $teamIdHome = Team::where('name', $event['team_name_home'])->value('id');
                 $teamIdAway = Team::where('name', $event['team_name_away'])->value('id');
-                $refereeId = Referee::where('shirt_number', $event['referee'])->value('id');
 
                 // CREACIÓ DE L'ESDEVENIMENT
                 $newEvent = Event::create([
@@ -73,13 +72,14 @@ class EventController extends Controller
                             ]);
 
                 // ASSIGNACIÓ DE L'ÀRBITRE
+                $refereeId = Referee::where('shirt_number', $event['referee'])->value('id');
                 $newEvent->referees()->attach($refereeId); 
 
                 // ASSIGNACIÓ DELS JUGADORS
                 $playersHomeIds = Player::where('team_id', $teamIdHome)->pluck('id');
-                $playersAwayIds = Player::where('team_id', $teamIdAway)->pluck('id');
-
                 $newEvent->players()->attach($playersHomeIds);
+
+                $playersAwayIds = Player::where('team_id', $teamIdAway)->pluck('id');
                 $newEvent->players()->attach($playersAwayIds);
             }
 
