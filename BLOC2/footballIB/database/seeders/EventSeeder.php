@@ -16,16 +16,20 @@ class EventSeeder extends Seeder
      */
     public function run(): void
     {
+        $pas = 0;
         // Des d'un arxiu JSON
         $jsonData = file_get_contents(env('APP_TEMP') . "events.json");
         $events = json_decode($jsonData, true);
         try {
             foreach ($events as $event) {
+                $pas = 1;
                 $newMatchday = Matchday::firstOrCreate([
                                     'day_of_reference' => $event['day_of_reference'],
                                 ]);
+                $pas = 2;
                 $teamIdHome = Team::where('name', $event['team_name_home'])->value('id');
                 $teamIdAway = Team::where('name', $event['team_name_away'])->value('id');
+                $pas = 3;
                 $newEvent = Event::create([
                             'matchday_id' => $newMatchday->id,
                             'team_id_home' => $teamIdHome,
@@ -37,8 +41,10 @@ class EventSeeder extends Seeder
                         ]);
                 
                 // Assignar un àrbitre aleatori a l'esdeveniment
+                $pas = 4;
                 $newEvent->referees()->attach(Referee::inRandomOrder()->first()->id);  // Inserta a la taula pivot
 
+                $pas = 5;
                 // Assignar jugadors a l'esdeveniment
                 $playersHomeIds = Player::where('team_id', $teamIdHome)->pluck('id'); 
                 $playersAwayIds = Player::where('team_id', $teamIdAway)->pluck('id');
@@ -47,7 +53,7 @@ class EventSeeder extends Seeder
 
             }
         } catch (\Exception $e) {
-            \Log::error('Error en el seeder de events: ' . $e->getMessage());
+            \Log::error('Error en el seeder de events: ' . $pas . ' - ' . $e->getMessage());
         }
     }
 }

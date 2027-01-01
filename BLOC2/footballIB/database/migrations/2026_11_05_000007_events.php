@@ -16,7 +16,7 @@ return new class extends Migration
             $table->id();
             $table->date('day');
             $table->time('hour');
-            $table->foreignId('matchday_id')->constrained()->onUpdate('restrict')->onDelete('restrict');
+            $table->foreignId('matchday_id')->constrained('matchdays','id')->onUpdate('restrict')->onDelete('restrict');
             $table->foreignId('team_id_home')->constrained('teams','id')->onUpdate('restrict')->onDelete('restrict');
             $table->foreignId('team_id_away')->constrained('teams','id')->onUpdate('restrict')->onDelete('restrict');    
             $table->integer('goals_home');
@@ -26,7 +26,7 @@ return new class extends Migration
 
             $table->timestamps();
 
-            $table->unique(['matchday_id', 'team_id_home', 'team_id_away']);
+            //$table->unique(['matchday_id', 'team_id_home', 'team_id_away']);  // error en JSON
         });
 
         DB::statement('

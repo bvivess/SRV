@@ -143,7 +143,7 @@ class EventController extends Controller
             DB::beginTransaction();
 
             // Buida la taula temporal
-            LeagueStanding::delete();   // en comptes de 'leagueStanding::truncate();'
+            LeagueStanding::delete()->where('user_id', auth()->id());   // en comptes de 'leagueStanding::truncate();'
 
             // Processar tots els partits i actualitzar la classificació
             $events = Event::all();
